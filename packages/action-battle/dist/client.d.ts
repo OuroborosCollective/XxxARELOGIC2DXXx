@@ -1,0 +1,4 @@
+import { ActionBattleOptions } from './types';
+export declare const createActionBattleClient: (options?: ActionBattleOptions) => any;
+declare const _default: any;
+export default _default;
