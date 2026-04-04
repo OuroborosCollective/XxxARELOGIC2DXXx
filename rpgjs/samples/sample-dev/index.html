@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>RPGJS Game</title>
+    <meta
+      name="viewport"
+      content="initial-scale=1, maximum-scale=1, user-scalable=no, minimum-scale=1, width=device-width, height=device-height"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./node_modules/@rpgjs/ui-css/index.css">
+    <link rel="stylesheet" href="./node_modules/@rpgjs/ui-css/theme-default.css">
+    <style>
+      body, #rpg {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body class="rpg-ui-app">
+    <div id="rpg"></div>
+    <div
+      id="arelogic-hud"
+      style="
+        position: fixed;
+        left: 8px;
+        top: 8px;
+        z-index: 9999;
+        font: 12px/1.4 system-ui, sans-serif;
+        color: #e8e8f0;
+        background: rgba(12, 14, 24, 0.82);
+        padding: 8px 10px;
+        border-radius: 6px;
+        pointer-events: none;
+        max-width: min(420px, 92vw);
+      "
+    >
+      Are Logic H: …
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById("arelogic-hud");
+        if (!el) return;
+        setInterval(function () {
+          var H = window.__ARELOGIC_H__;
+          if (!H || !H.length) return;
+          var line =
+            "H1 " +
+            H[0].toFixed(2) +
+            " | H3 " +
+            H[2].toFixed(2) +
+            " | H4 " +
+            H[3].toFixed(2) +
+            " | H7 " +
+            H[6].toFixed(2) +
+            " | H11 " +
+            H[10].toFixed(2);
+          el.textContent = "Are Logic · " + line;
+        }, 200);
+      })();
+    </script>
+  </body>
+</html>
