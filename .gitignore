@@ -1,0 +1,8 @@
+_extracted/
+**/node_modules/
+rpgjs/node_modules/
+rpgjs/.pnpm-store/
+*.log
+.arelogic-state.json
+.arelogic-events.log
+rpgjs/samples/sample-dev/dist/
